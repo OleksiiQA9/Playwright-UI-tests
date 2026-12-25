@@ -1,33 +1,40 @@
 import { Page } from '@playwright/test'
+import { step } from '../helpers/test-step-decorator'
+import { HelperBase } from './helper-base'
 
-export class NavigationPage {
-
-    private readonly page: Page
+export class NavigationPage extends HelperBase{
 
     constructor(page: Page) {
-        this.page = page
+        super(page)
     }
 
+    @step
     async formLayoutsPage() {
         await this.selectGroupMenuItem('Forms')
         await this.page.getByRole('link', { name: 'Form Layouts' }).click()
+        const toastMessage = await this.getToastrMessage()
+        console.log(toastMessage)
     }
 
-    async datePicker() {
+    @step
+    async datepickerPage() {
         await this.selectGroupMenuItem('Forms')
         await this.page.getByRole('link', { name: 'Datepicker' }).click()
     }
 
+    @step
     async toasterPage() {
         await this.selectGroupMenuItem('Modal & Overlays')
         await this.page.getByRole('link', { name: 'Toastr' }).click()
     }
 
+    @step
     async tooltipPage() {
         await this.selectGroupMenuItem('Modal & Overlays')
         await this.page.getByRole('link', { name: 'Tooltip' }).click()
     }
 
+    @step
     async smartTablePage() {
         await this.selectGroupMenuItem('Tables & Data')
         await this.page.getByText('Smart Table').click()
