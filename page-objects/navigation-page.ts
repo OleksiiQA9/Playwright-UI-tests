@@ -13,7 +13,7 @@ export class NavigationPage {
         await this.page.getByRole('link', { name: 'Form Layouts' }).click()
     }
 
-    async datePicker() {
+    async datepickerPage() {
         await this.selectGroupMenuItem('Forms')
         await this.page.getByRole('link', { name: 'Datepicker' }).click()
     }
