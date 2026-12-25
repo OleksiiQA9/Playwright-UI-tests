@@ -1,4 +1,5 @@
 import { Page } from '@playwright/test'
+import { step } from '../helpers/test-step-decorator'
 
 export class FormLayoutsPage {
 
@@ -8,6 +9,7 @@ export class FormLayoutsPage {
         this.page = page
     }
 
+    @step
     async submitUsingGridForm(email: string, password: string, optionText: string) {
         const usingTheGridForm = await this.page.locator('nb-card', {hasText: 'Using the Grid'})
         await usingTheGridForm.getByRole('textbox', {name: 'email'}).fill(email)
@@ -24,6 +26,7 @@ export class FormLayoutsPage {
      * @param rememberMeCheckbox - Pass 'true' to select [Remember me] checkbox
      */
 
+    @step
     async submitInlineForm(fullName: string, email: string, rememberMeCheckbox: Boolean) {
         const inlineForm = await this.page.locator('.inline-form-card')
         await inlineForm.getByPlaceholder('Jane Doe').fill(fullName)
